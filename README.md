@@ -3,6 +3,6 @@
 Blorb est un action-RPG où l'on doit cartographier soi-même les donjons.
 
 # Collaborateur
-- @lSnoki
-- @Ozan
-- @abderhm00
+-@lSnoki
+-@MrrrPresident
+-@abderhm00
