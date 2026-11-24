@@ -3,7 +3,8 @@ using UnityEngine.InputSystem;
 
 public class BlorpSbireController : MonoBehaviour   
 {
-    public InputAction transformerAction;  
+    public InputAction transformerAction;
+    public ParticleSystem effetLiquefaction;
     private Animator blorpAnim;            
 
     void Start()  
@@ -16,7 +17,8 @@ public class BlorpSbireController : MonoBehaviour
     {
         if (transformerAction.triggered)        
         {
-            blorpAnim.SetTrigger("Transformer");  
+            blorpAnim.SetTrigger("Transformer");
+            effetLiquefaction.Play();
         }
     }
 }
