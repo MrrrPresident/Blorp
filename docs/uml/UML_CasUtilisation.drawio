@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Cas d&#39;utilisation - Blorb" id="cas-blorb">
+    <mxGraphModel dx="1414" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="systeme" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=16;strokeWidth=2;" value="Blorb" vertex="1">
+          <mxGeometry height="480" width="620" x="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="joueur" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;strokeWidth=2;" value="Joueur" vertex="1">
+          <mxGeometry height="80" width="40" x="70" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="deplacer" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" value="Déplacer le héros" vertex="1">
+          <mxGeometry height="70" width="190" x="260" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="verifier" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" value="Vérifier que la case suivante est libre" vertex="1">
+          <mxGeometry height="70" width="210" x="580" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="calepin" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" value="Afficher ou masquer le calepin" vertex="1">
+          <mxGeometry height="70" width="190" x="260" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="tracer" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" value="Tracer un mur sur la carte" vertex="1">
+          <mxGeometry height="70" width="210" x="580" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="attaquer" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" value="Attaquer un ennemi" vertex="1">
+          <mxGeometry height="70" width="190" x="260" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="joueur" style="endArrow=none;html=1;" target="deplacer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="joueur" style="endArrow=none;html=1;" target="calepin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="joueur" style="endArrow=none;html=1;" target="attaquer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc1" edge="1" parent="1" source="deplacer" style="endArrow=open;dashed=1;html=1;endFill=0;fontSize=12;" target="verifier" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext1" edge="1" parent="1" source="tracer" style="endArrow=open;dashed=1;html=1;endFill=0;fontSize=12;" target="calepin" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
