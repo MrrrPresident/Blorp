@@ -5142,21 +5142,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cd0322bc1554e54d824e42174c0467d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlorpSbireController
-  transformerAction:
-    m_Name: Transformer
+  petitSlashAction:
+    m_Name: Petit Slash
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 8b23f635-9620-4cc7-987e-f921fb85d5b9
+    m_Id: e9d43532-5c8c-4b0f-83ba-496759e7d050
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 
-      m_Id: 9df3593c-736d-4f16-abdc-217c12dde7c5
-      m_Path: <Keyboard>/t
+      m_Id: 278f3ceb-67c7-4c05-a326-4e6e1f91ae6c
+      m_Path: <Keyboard>/space
       m_Interactions: 
       m_Processors: 
       m_Groups: 
-      m_Action: Transformer
+      m_Action: Petit Slash
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  grosSlashAction:
+    m_Name: Gros Slash
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: b3581378-1b9b-4ac1-aa7b-3601937b7ad4
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 262f1ee9-fda8-4cc6-ae9d-e43a223ef588
+      m_Path: <Keyboard>/g
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Gros Slash
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
