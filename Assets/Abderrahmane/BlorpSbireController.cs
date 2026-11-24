@@ -5,11 +5,14 @@ public class BlorpSbireController : MonoBehaviour
 {
     public InputAction transformerAction;
     public ParticleSystem effetLiquefaction;
-    private Animator blorpAnim;            
+    public AudioClip sonLiquefaction;
+    private Animator blorpAnim;
+    private AudioSource blorpAudio;
 
     void Start()  
     {
-        blorpAnim = GetComponent<Animator>();  
+        blorpAnim = GetComponent<Animator>();
+        blorpAudio = GetComponent<AudioSource>();
         transformerAction.Enable();            
     }
 
@@ -19,6 +22,7 @@ public class BlorpSbireController : MonoBehaviour
         {
             blorpAnim.SetTrigger("Transformer");
             effetLiquefaction.Play();
+            blorpAudio.PlayOneShot(sonLiquefaction, 1.0f);
         }
     }
 }

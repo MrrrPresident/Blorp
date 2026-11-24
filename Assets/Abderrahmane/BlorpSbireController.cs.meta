@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 5cd0322bc1554e54d824e42174c0467d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - effetLiquefaction: {instanceID: 0}
+  - sonLiquefaction: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
