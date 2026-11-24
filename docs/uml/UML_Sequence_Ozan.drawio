@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Séquence BF-11 - Ozan" id="d1">
+    <mxGraphModel dx="1030" dy="670" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;fontSize=13;" value="Joueur" vertex="1">
+          <mxGeometry height="530" width="20" x="80" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=13;size=40;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="heros : HerosCombat" vertex="1">
+          <mxGeometry height="520" width="180" x="250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fontSize=13;size=40;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="cible : Ennemi" vertex="1">
+          <mxGeometry height="415" width="160" x="570" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="380" width="10" x="335" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=12;" value="Attaquer()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="120" as="sourcePoint" />
+            <mxPoint x="335" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" style="html=1;align=left;spacingLeft=4;endArrow=block;endFill=1;rounded=0;fontSize=12;" value="TrouverEnnemiAPortee()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="150" />
+              <mxPoint x="400" y="180" />
+            </Array>
+            <mxPoint x="345" y="150" as="sourcePoint" />
+            <mxPoint x="350" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="25" width="10" x="340" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=50;height=25;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;swimlaneFillColor=none;" value="opt" vertex="1">
+          <mxGeometry height="265" width="560" x="270" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" value="[cible != null]" vertex="1">
+          <mxGeometry height="20" width="220" x="278" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=12;" value="RecevoirDegats(degats)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="345" y="280" as="sourcePoint" />
+            <mxPoint x="645" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="85" width="10" x="645" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" style="html=1;align=left;spacingLeft=4;endArrow=block;endFill=1;rounded=0;fontSize=12;" value="EstMort()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="305" />
+              <mxPoint x="710" y="335" />
+            </Array>
+            <mxPoint x="655" y="305" as="sourcePoint" />
+            <mxPoint x="660" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" parent="1" style="html=1;points=[];perimeter=orthogonalPerimeter;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="25" width="10" x="650" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=50;height=25;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;swimlaneFillColor=none;" value="opt" vertex="1">
+          <mxGeometry height="95" width="250" x="560" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" value="[estMort]" vertex="1">
+          <mxGeometry height="20" width="220" x="568" y="408" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="shape=umlDestroy;html=1;strokeWidth=3;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="638" y="443" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
