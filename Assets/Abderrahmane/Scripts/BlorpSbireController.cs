@@ -49,13 +49,7 @@ public class BlorpSbireController : MonoBehaviour
     public void RecevoirAttaque(int degats)
     {
         vie.RecevoirDegats(degats);
-        barreDeVie.value = vie.ObtenirVie();
-
-        if (vie.EstMort())
-        {
-            barreDeVie.fillRect.gameObject.SetActive(false);
-        }
-
+        MettreAJourBarreDeVie();
         Debug.Log("Slime : " + vie.ObtenirVie() + " PV");
 
         if (vie.EstMort())
@@ -64,10 +58,24 @@ public class BlorpSbireController : MonoBehaviour
         }
         else if (vie.EstAMoitie() && !estTransforme)
         {
-            estTransforme = true;
-            blorpAnim.SetTrigger("Transformer");
-            effetLiquefaction.Play();
-            blorpAudio.PlayOneShot(sonLiquefaction, 1.0f);
+            Transformer();
         }
+    }
+
+    private void MettreAJourBarreDeVie()
+    {
+        barreDeVie.value = vie.ObtenirVie();
+        if (vie.EstMort())
+        {
+            barreDeVie.fillRect.gameObject.SetActive(false);
+        }
+    }
+
+    private void Transformer()
+    {
+        estTransforme = true;
+        blorpAnim.SetTrigger("Transformer");
+        effetLiquefaction.Play();
+        blorpAudio.PlayOneShot(sonLiquefaction, 1.0f);
     }
 }
