@@ -1,0 +1,52 @@
+using NUnit.Framework;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+public class AtelierPlayModeTests
+{
+    [UnityTest]
+    public IEnumerator TestBlorpSbireSeTransformeAMiVie()
+    {
+        // Arrange
+        const string scenePath = "Assets/Abderrahmane/Atelier.unity";
+
+        var op = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Single);
+        while (!op.isDone) yield return null;
+
+        Scene scene = SceneManager.GetActiveScene();
+        Assert.IsTrue(scene.isLoaded, "La scène n'est pas chargée");
+
+        string expectedName = "BlorpSbire";
+        GameObject blorp = GameObject.Find(expectedName);
+        Assert.IsNotNull(blorp, $"Aucun GameObject actif n'a été trouvé avec le nom {expectedName}");
+
+        Animator animator = blorp.GetComponent<Animator>();
+        ParticleSystem particules = blorp.GetComponentInChildren<ParticleSystem>();
+        Assert.IsNotNull(animator, "Le BlorpSbire n'a pas d'Animator");
+        Assert.IsNotNull(particules, "Le BlorpSbire n'a pas de particules");
+
+        // Laisse passer une frame pour que Start() s'exécute
+        yield return null;
+
+        // Avant l'attaque, le slime n'est pas transformé
+        Assert.IsFalse(animator.GetCurrentAnimatorStateInfo(0).IsName("Liquefaction"),
+            "Le slime ne doit pas être transformé avant l'attaque");
+        Assert.IsFalse(particules.isPlaying, "Les particules ne doivent pas jouer avant l'attaque");
+
+        // Act : 14 dégâts font tomber le slime à 14 PV sur 28 (la moitié)
+        blorp.SendMessage("RecevoirAttaque", 14);
+        yield return null;
+
+        // Assert : les particules jouent
+        Assert.IsTrue(particules.isPlaying, "Les particules doivent jouer pendant la transformation");
+
+        // Act : laisse le temps à l'Animator de finir sa transition
+        yield return new WaitForSeconds(0.5f);
+
+        // Assert : l'Animator est dans l'état Liquefaction
+        Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Liquefaction"),
+            "L'Animator doit être dans l'état Liquefaction");
+    }
+}
