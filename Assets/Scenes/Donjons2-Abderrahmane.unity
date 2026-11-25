@@ -13789,6 +13789,8 @@ MonoBehaviour:
   wallDiagonalCornnerDownLeft: {fileID: 11400000, guid: 522e7fc25dc7be140b03d759940c7b57, type: 2}
   wallDiagonalCornnerUpRight: {fileID: 11400000, guid: f77695f62c963974d8003bc7f91cb21e, type: 2}
   wallDiagonalCornnerUpLeft: {fileID: 11400000, guid: 37a3baf6a033fdc43974b6f479bb3f02, type: 2}
+  wallInnerCornnerUpLeft: {fileID: 11400000, guid: 799867d81b608ed4996641760ee5c104, type: 2}
+  wallInnerCornnerUpRight: {fileID: 11400000, guid: faca8399d7117f54f8c5425e1da4eae9, type: 2}
 --- !u!4 &1947687288
 Transform:
   m_ObjectHideFlags: 0
