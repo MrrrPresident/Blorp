@@ -1,5 +1,5 @@
 ﻿
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,8 +8,6 @@ public static class WallTypesHelper
     public static HashSet<int> wallTop = new HashSet<int>
     {
         0b1111,
-        0b0110,
-        0b0011,
         0b0010,
         0b1010,
         0b1100,
@@ -31,6 +29,17 @@ public static class WallTypesHelper
     public static HashSet<int> wallBottm = new HashSet<int>
     {
         0b1000
+    };
+
+    // coins internes avec le sol EN BAS (le repo d'origine les dessinait en wallTop : vue de côté)
+    public static HashSet<int> wallInnerCornerUpLeft = new HashSet<int>
+    {
+        0b0110 // sol à droite et en bas
+    };
+
+    public static HashSet<int> wallInnerCornerUpRight = new HashSet<int>
+    {
+        0b0011 // sol en bas et à gauche
     };
 
     public static HashSet<int> wallInnerCornerDownLeft = new HashSet<int>

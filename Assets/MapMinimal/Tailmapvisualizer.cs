@@ -12,7 +12,8 @@ public class Tailmapvisualizer : MonoBehaviour
     [SerializeField]
     private TileBase wallSideRight, wallSideLeft, wallBottom, wallFull,
         wallInnerCornnerDownLeft, wallInnerCornnerDownRight, wallDiagonalCornnerDownRight,
-        wallDiagonalCornnerDownLeft, wallDiagonalCornnerUpRight, wallDiagonalCornnerUpLeft;
+        wallDiagonalCornnerDownLeft, wallDiagonalCornnerUpRight, wallDiagonalCornnerUpLeft,
+        wallInnerCornnerUpLeft, wallInnerCornnerUpRight;
 
     public void PaintFloorTiles(IEnumerable<Vector2Int> floorPositions)
     {
@@ -48,6 +49,10 @@ public class Tailmapvisualizer : MonoBehaviour
             tile = wallBottom;
         else if (WallTypesHelper.wallFull.Contains(typeAsInt))
             tile = wallFull;
+        else if (WallTypesHelper.wallInnerCornerUpLeft.Contains(typeAsInt))
+            tile = wallInnerCornnerUpLeft;
+        else if (WallTypesHelper.wallInnerCornerUpRight.Contains(typeAsInt))
+            tile = wallInnerCornnerUpRight;
 
         if (tile != null)
             PaintSingleTile(wallTilemap, tile, position);
