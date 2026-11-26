@@ -1,31 +1,28 @@
 fileFormatVersion: 2
-guid: b2fe3e6bb3712054685fa8e2cc2db70b
+guid: 9faa5279982a82a43b25efdbfdf3abae
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3600226094467214917
-    second: SpriteSheet 1_0
+      213: 4457663794195168306
+    second: Hit_0
   - first:
-      213: 5332235770028548612
-    second: SpriteSheet 1_1
+      213: -5364657433725072944
+    second: Hit_1
   - first:
-      213: 2185341708894435552
-    second: SpriteSheet 1_2
+      213: -4947864620551752270
+    second: Hit_2
   - first:
-      213: -4433087264404041396
-    second: SpriteSheet 1_3
+      213: 8733631668352107246
+    second: Hit_3
   - first:
-      213: 8878737152685713242
-    second: SpriteSheet 1_4
+      213: -7612900313820856468
+    second: Hit_4
   - first:
-      213: 8038793696839536072
-    second: SpriteSheet 1_5
+      213: -1970368629675539405
+    second: Hit_5
   - first:
-      213: 4688669003479782240
-    second: SpriteSheet 1_6
-  - first:
-      213: -8370531704252162036
-    second: SpriteSheet 1_7
+      213: -3593213518556833045
+    second: Hit_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -58,7 +55,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -72,7 +69,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -96,7 +93,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,177 +118,111 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SpriteSheet 1_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 95
-        width: 17
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bb19030217d690ec0800000000000000
-      internalID: -3600226094467214917
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpriteSheet 1_1
-      rect:
-        serializedVersion: 2
-        x: 16
-        y: 79
-        width: 17
-        height: 33
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 402ee237e28eff940800000000000000
-      internalID: 5332235770028548612
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpriteSheet 1_2
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 95
-        width: 32
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0e87f7fa4b4e35e10800000000000000
-      internalID: 2185341708894435552
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpriteSheet 1_3
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 79
-        width: 31
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c4193eade928a72c0800000000000000
-      internalID: -4433087264404041396
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpriteSheet 1_4
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 79
-        width: 17
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a5725e7166c973b70800000000000000
-      internalID: 8878737152685713242
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpriteSheet 1_5
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 15
-        width: 64
-        height: 65
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8cd05c2a6488f8f60800000000000000
-      internalID: 8038793696839536072
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SpriteSheet 1_6
+      name: BlorpHit_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 33
-        height: 15
+        width: 62
+        height: 52
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0631cc5fd9f711140800000000000000
-      internalID: 4688669003479782240
+      spriteID: 5d7374c57e6d943439c7e9a7f2bf95c8
+      internalID: -993255834
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpriteSheet 1_7
+      name: BlorpHit_1
       rect:
         serializedVersion: 2
-        x: 31
+        x: 62
         y: 0
-        width: 33
-        height: 14
+        width: 62
+        height: 52
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c00a7e293c5e5db80800000000000000
-      internalID: -8370531704252162036
+      spriteID: f9fd5ffe2fd5d7d448ffd0d9ba968a89
+      internalID: 1607590910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlorpHit_2
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 0
+        width: 62
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e78391f2dee6114a8497383bddcc719
+      internalID: 1292803080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlorpHit_3
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 0
+        width: 62
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cea6832c66248f643bcf11332bb2a114
+      internalID: -1462391073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlorpHit_4
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 0
+        width: 62
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e901c531caa45804696fcba5713f69d7
+      internalID: -754864205
       vertices: []
       indices: 
       edges: []
@@ -300,7 +231,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2872b311c99411a4f93f1f68ae7656cc
     internalID: 0
     vertices: []
     indices: 
@@ -308,16 +239,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":1.0},"gridSpriteSize":{"x":62.0,"y":52.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      SpriteSheet 1_0: -3600226094467214917
-      SpriteSheet 1_1: 5332235770028548612
-      SpriteSheet 1_2: 2185341708894435552
-      SpriteSheet 1_3: -4433087264404041396
-      SpriteSheet 1_4: 8878737152685713242
-      SpriteSheet 1_5: 8038793696839536072
-      SpriteSheet 1_6: 4688669003479782240
-      SpriteSheet 1_7: -8370531704252162036
+      BlorpHit_0: -993255834
+      BlorpHit_1: 1607590910
+      BlorpHit_2: 1292803080
+      BlorpHit_3: -1462391073
+      BlorpHit_4: -754864205
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
