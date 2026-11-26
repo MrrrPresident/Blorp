@@ -17,6 +17,33 @@ public static class WallGenerator
         {
             tilemapvisualizer.PaintSingleCornerWall(position, NeighboursBinaryType(position, floorPositions, Direction2d.eightDirectionList));
         }
+        // ici le sol est définitif (murs fins déjà remplis)
+        var obstacles = PickObstaclePositions(floorPositions, tilemapvisualizer.ObstacleDensity);
+        tilemapvisualizer.PaintObstacles(obstacles);
+        var freeFloor = new HashSet<Vector2Int>(floorPositions);
+        freeFloor.ExceptWith(obstacles); // pas de fleur sous un rocher
+        tilemapvisualizer.PaintDecorations(freeFloor);
+    }
+
+    // Obstacle seulement si les 8 cases autour sont du sol sans autre obstacle :
+    // chaque obstacle a un anneau libre autour de lui, donc on peut toujours le contourner
+    // et aucun couloir ne peut être bouché.
+    public static HashSet<Vector2Int> PickObstaclePositions(HashSet<Vector2Int> floorPositions, float density)
+    {
+        var obstacles = new HashSet<Vector2Int>();
+        if (density <= 0f) return obstacles;
+        foreach (var position in floorPositions)
+        {
+            if (Random.value >= density) continue;
+            bool free = true;
+            foreach (var direction in Direction2d.eightDirectionList)
+            {
+                var neighbour = position + direction;
+                if (!floorPositions.Contains(neighbour) || obstacles.Contains(neighbour)) { free = false; break; }
+            }
+            if (free) obstacles.Add(position);
+        }
+        return obstacles;
     }
 
     // Transforme en sol les murs trop fins (aucune tuile de rive ne sait les dessiner).
