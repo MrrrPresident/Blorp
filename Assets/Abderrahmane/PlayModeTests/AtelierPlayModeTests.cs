@@ -6,44 +6,55 @@ using UnityEngine.TestTools;
 
 public class AtelierPlayModeTests
 {
-    [UnityTest]
-    public IEnumerator TestBlorpSbireSeTransformeAMiVie()
-    {
-        // Arrange
-        const string scenePath = "Assets/Abderrahmane/Atelier.unity";
+    const string scenePath = "Assets/Abderrahmane/Atelier.unity";
+    const string nomSlime = "BlorpSbire";
 
+    // Charge la scène Atelier et laisse passer une frame pour que Start() s'exécute
+    private IEnumerator ChargerAtelier()
+    {
         var op = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Single);
         while (!op.isDone) yield return null;
 
         Scene scene = SceneManager.GetActiveScene();
         Assert.IsTrue(scene.isLoaded, "La scène n'est pas chargée");
 
-        string expectedName = "BlorpSbire";
-        GameObject blorp = GameObject.Find(expectedName);
-        Assert.IsNotNull(blorp, $"Aucun GameObject actif n'a été trouvé avec le nom {expectedName}");
-
-        Animator animator = blorp.GetComponent<Animator>();
-        ParticleSystem particules = blorp.GetComponentInChildren<ParticleSystem>();
-        Assert.IsNotNull(animator, "Le BlorpSbire n'a pas d'Animator");
-        Assert.IsNotNull(particules, "Le BlorpSbire n'a pas de particules");
-
-        // Laisse passer une frame pour que Start() s'exécute
         yield return null;
+    }
 
-        // Avant l'attaque, le slime n'est pas transformé
-        Assert.IsFalse(animator.GetCurrentAnimatorStateInfo(0).IsName("Liquefaction"),
-            "Le slime ne doit pas être transformé avant l'attaque");
-        Assert.IsFalse(particules.isPlaying, "Les particules ne doivent pas jouer avant l'attaque");
+    [UnityTest]
+    public IEnumerator TestBlorpSbireNeSeTransformePasAvantMiVie()
+    {
+        // Arrange
+        yield return ChargerAtelier();
+        GameObject blorp = GameObject.Find(nomSlime);
+        Assert.IsNotNull(blorp, $"Aucun GameObject actif n'a été trouvé avec le nom {nomSlime}");
+        ParticleSystem particules = blorp.GetComponentInChildren<ParticleSystem>();
+        Assert.IsNotNull(particules, "Le BlorpSbire n'a pas de particules");
 
         // Act : 13 dégâts font tomber le slime à 15 PV sur 28 (juste au-dessus de la moitié)
         blorp.SendMessage("RecevoirAttaque", 13);
         yield return null;
 
-        // Assert : à 15 PV, il ne doit pas encore se transformer
+        // Assert
         Assert.IsFalse(particules.isPlaying, "À 15 PV, le slime ne doit pas encore se transformer");
+    }
 
-        // Act : 1 dégât de plus fait tomber le slime à 14 PV sur 28 (exactement la moitié)
-        blorp.SendMessage("RecevoirAttaque", 1);
+    [UnityTest]
+    public IEnumerator TestBlorpSbireSeTransformeAMiVie()
+    {
+        // Arrange
+        yield return ChargerAtelier();
+        GameObject blorp = GameObject.Find(nomSlime);
+        Assert.IsNotNull(blorp, $"Aucun GameObject actif n'a été trouvé avec le nom {nomSlime}");
+        Animator animator = blorp.GetComponent<Animator>();
+        ParticleSystem particules = blorp.GetComponentInChildren<ParticleSystem>();
+        Assert.IsNotNull(animator, "Le BlorpSbire n'a pas d'Animator");
+        Assert.IsNotNull(particules, "Le BlorpSbire n'a pas de particules");
+        Assert.IsFalse(animator.GetCurrentAnimatorStateInfo(0).IsName("Liquefaction"),
+            "Le slime ne doit pas être transformé avant l'attaque");
+
+        // Act : 14 dégâts font tomber le slime à 14 PV sur 28 (exactement la moitié)
+        blorp.SendMessage("RecevoirAttaque", 14);
         yield return null;
 
         // Assert : les particules jouent
