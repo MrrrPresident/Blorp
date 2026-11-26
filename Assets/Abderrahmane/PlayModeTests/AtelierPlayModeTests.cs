@@ -42,8 +42,12 @@ public class AtelierPlayModeTests
         // Assert : les particules jouent
         Assert.IsTrue(particules.isPlaying, "Les particules doivent jouer pendant la transformation");
 
-        // Act : laisse le temps à l'Animator de finir sa transition
-        yield return new WaitForSeconds(0.5f);
+        // Act : attendre que l'Animator arrive dans l'état Liquefaction (2 secondes maximum)
+        float limite = Time.time + 2f;
+        while (!animator.GetCurrentAnimatorStateInfo(0).IsName("Liquefaction") && Time.time < limite)
+        {
+            yield return null;
+        }
 
         // Assert : l'Animator est dans l'état Liquefaction
         Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Liquefaction"),
