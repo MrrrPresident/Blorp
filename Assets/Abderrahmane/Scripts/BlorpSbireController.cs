@@ -18,6 +18,7 @@ public class BlorpSbireController : MonoBehaviour
     private AudioSource blorpAudio;
     private PointsDeVie vie;
     private bool estTransforme = false;
+    private bool estDemasque = false;
 
     void Start()
     {
@@ -26,8 +27,12 @@ public class BlorpSbireController : MonoBehaviour
         petitSlashAction.Enable();
         grosSlashAction.Enable();
         vie = new PointsDeVie(vieMax);
-        barreDeVie.maxValue = vie.ObtenirVieMax();
-        barreDeVie.value = vie.ObtenirVie();
+
+        if (barreDeVie != null)
+        {
+            barreDeVie.maxValue = vie.ObtenirVieMax();
+        }
+        MettreAJourBarreDeVie();
     }
 
     void Update()
@@ -56,14 +61,25 @@ public class BlorpSbireController : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        else if (estTransforme && !estDemasque)
+        {
+            Demasquer();
+        }
         else if (vie.EstAMoitie() && !estTransforme)
         {
             Transformer();
         }
+
+
+
     }
 
     private void MettreAJourBarreDeVie()
     {
+        if (barreDeVie == null)
+        {
+            return;
+        }
         barreDeVie.value = vie.ObtenirVie();
         if (vie.EstMort())
         {
@@ -75,6 +91,14 @@ public class BlorpSbireController : MonoBehaviour
     {
         estTransforme = true;
         blorpAnim.SetTrigger("Transformer");
+        effetLiquefaction.Play();
+        blorpAudio.PlayOneShot(sonLiquefaction, 1.0f);
+    }
+
+    private void Demasquer()
+    {
+        estDemasque = true;
+        blorpAnim.SetTrigger("Demasquer");
         effetLiquefaction.Play();
         blorpAudio.PlayOneShot(sonLiquefaction, 1.0f);
     }
