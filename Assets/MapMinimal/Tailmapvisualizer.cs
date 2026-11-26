@@ -15,6 +15,42 @@ public class Tailmapvisualizer : MonoBehaviour
         wallDiagonalCornnerDownLeft, wallDiagonalCornnerUpRight, wallDiagonalCornnerUpLeft,
         wallInnerCornnerUpLeft, wallInnerCornnerUpRight;
 
+    [Header("Décors (fleurs, cailloux) : sans collision")]
+    [SerializeField]
+    private Tilemap decorTilemap;
+    [SerializeField]
+    private TileBase[] decorTiles;
+    [SerializeField, Range(0f, 1f)]
+    private float decorDensity = 0.1f;
+
+    [Header("Obstacles (rochers, buissons) : bloquants, peints sur la Tilemap des murs")]
+    [SerializeField]
+    private TileBase[] obstacleTiles;
+    [SerializeField, Range(0f, 0.2f)]
+    private float obstacleDensity = 0.03f;
+
+    public float ObstacleDensity => obstacleTiles != null && obstacleTiles.Length > 0 ? obstacleDensity : 0f;
+
+    // Sur wallTilemap : son TilemapCollider2D bloque déjà le joueur, rien à régler en plus
+    public void PaintObstacles(IEnumerable<Vector2Int> positions)
+    {
+        foreach (var position in positions)
+            PaintSingleTile(wallTilemap, obstacleTiles[UnityEngine.Random.Range(0, obstacleTiles.Length)], position);
+    }
+
+    public void PaintDecorations(IEnumerable<Vector2Int> floorPositions)
+    {
+        if (decorTilemap == null || decorTiles == null || decorTiles.Length == 0) return;
+        float seed = UnityEngine.Random.Range(0f, 1000f);
+        foreach (var position in floorPositions)
+        {
+            // bruit de Perlin : des plaques fleuries et des zones calmes, plutôt qu'un saupoudrage uniforme
+            float patch = Mathf.PerlinNoise(position.x * 0.15f + seed, position.y * 0.15f + seed);
+            if (UnityEngine.Random.value < decorDensity * patch * 2f)
+                PaintSingleTile(decorTilemap, decorTiles[UnityEngine.Random.Range(0, decorTiles.Length)], position);
+        }
+    }
+
     public void PaintFloorTiles(IEnumerable<Vector2Int> floorPositions)
     {
         foreach (var position in floorPositions)
@@ -33,6 +69,7 @@ public class Tailmapvisualizer : MonoBehaviour
     {
         floorTilemap.ClearAllTiles();
         wallTilemap.ClearAllTiles();
+        if (decorTilemap != null) decorTilemap.ClearAllTiles();
     }
 
     internal void PaintSingleBasicWall(Vector2Int position, string binaryType)
