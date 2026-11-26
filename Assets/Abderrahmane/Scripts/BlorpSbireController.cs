@@ -27,8 +27,12 @@ public class BlorpSbireController : MonoBehaviour
         petitSlashAction.Enable();
         grosSlashAction.Enable();
         vie = new PointsDeVie(vieMax);
-        barreDeVie.maxValue = vie.ObtenirVieMax();
-        barreDeVie.value = vie.ObtenirVie();
+
+        if (barreDeVie != null)
+        {
+            barreDeVie.maxValue = vie.ObtenirVieMax();
+        }
+        MettreAJourBarreDeVie();
     }
 
     void Update()
@@ -72,6 +76,10 @@ public class BlorpSbireController : MonoBehaviour
 
     private void MettreAJourBarreDeVie()
     {
+        if (barreDeVie == null)
+        {
+            return;
+        }
         barreDeVie.value = vie.ObtenirVie();
         if (vie.EstMort())
         {
