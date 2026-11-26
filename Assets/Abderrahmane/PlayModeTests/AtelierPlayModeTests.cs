@@ -35,12 +35,19 @@ public class AtelierPlayModeTests
             "Le slime ne doit pas être transformé avant l'attaque");
         Assert.IsFalse(particules.isPlaying, "Les particules ne doivent pas jouer avant l'attaque");
 
-        // Act : 14 dégâts font tomber le slime à 14 PV sur 28 (la moitié)
-        blorp.SendMessage("RecevoirAttaque", 14);
+        // Act : 13 dégâts font tomber le slime à 15 PV sur 28 (juste au-dessus de la moitié)
+        blorp.SendMessage("RecevoirAttaque", 13);
+        yield return null;
+
+        // Assert : à 15 PV, il ne doit pas encore se transformer
+        Assert.IsFalse(particules.isPlaying, "À 15 PV, le slime ne doit pas encore se transformer");
+
+        // Act : 1 dégât de plus fait tomber le slime à 14 PV sur 28 (exactement la moitié)
+        blorp.SendMessage("RecevoirAttaque", 1);
         yield return null;
 
         // Assert : les particules jouent
-        Assert.IsTrue(particules.isPlaying, "Les particules doivent jouer pendant la transformation");
+        Assert.IsTrue(particules.isPlaying, "À 14 PV, les particules doivent jouer pendant la transformation");
 
         // Act : attendre que l'Animator arrive dans l'état Liquefaction (2 secondes maximum)
         float limite = Time.time + 2f;
