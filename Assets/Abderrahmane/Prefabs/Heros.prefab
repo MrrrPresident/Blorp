@@ -111,13 +111,13 @@ MonoBehaviour:
   moveAction:
     m_Name: Move
     m_Type: 0
-    m_ExpectedControlType: 
+    m_ExpectedControlType: Vector2
     m_Id: 486a634b-6e83-4b19-85d5-65ee2c0655fc
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 2D Vector
-      m_Id: 84d7dfb1-7ee1-4514-a356-3569183e9d53
+      m_Id: fcce2d90-5cd2-4d97-831f-edf9f4cf2574
       m_Path: 2DVector
       m_Interactions: 
       m_Processors: 
@@ -125,7 +125,7 @@ MonoBehaviour:
       m_Action: Move
       m_Flags: 4
     - m_Name: up
-      m_Id: c85d68e8-51d5-48e7-8eac-97043d20768e
+      m_Id: b52c0d7f-385a-4219-8a78-498d41a3bfa2
       m_Path: <Keyboard>/w
       m_Interactions: 
       m_Processors: 
@@ -133,7 +133,7 @@ MonoBehaviour:
       m_Action: Move
       m_Flags: 8
     - m_Name: down
-      m_Id: 985e5690-f268-46f4-9472-7b21edcaff07
+      m_Id: 79a3ac8a-e6c5-4984-b30e-cf34dcddb502
       m_Path: <Keyboard>/s
       m_Interactions: 
       m_Processors: 
@@ -141,7 +141,7 @@ MonoBehaviour:
       m_Action: Move
       m_Flags: 8
     - m_Name: left
-      m_Id: 1d31b6fd-f3e1-4db5-9f84-d8f41e9fe94a
+      m_Id: 17726af2-1e53-445a-9371-036805da3bf7
       m_Path: <Keyboard>/a
       m_Interactions: 
       m_Processors: 
@@ -149,48 +149,8 @@ MonoBehaviour:
       m_Action: Move
       m_Flags: 8
     - m_Name: right
-      m_Id: a5c29863-caa6-4622-90f0-cb15320b573a
+      m_Id: 0b9f9ee2-523b-4aa0-8601-f0edd7598cee
       m_Path: <Keyboard>/d
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: 2D Vector
-      m_Id: 9259acc6-2d5a-45b6-aee3-da289c98cb1f
-      m_Path: 2DVector
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 4
-    - m_Name: up
-      m_Id: f4267d3a-a75b-4fa5-a861-2d9cb9ae491f
-      m_Path: <Keyboard>/upArrow
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: down
-      m_Id: 6e5b3bc2-b920-4013-9653-c4de43ae1b91
-      m_Path: <Keyboard>/downArrow
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: left
-      m_Id: 64ba78d4-b25b-4878-ae24-e29d5951be0d
-      m_Path: <Keyboard>/leftArrow
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: right
-      m_Id: f4b85d77-aaef-4f1b-b263-c290bbd2b6df
-      m_Path: <Keyboard>/rightArrow
       m_Interactions: 
       m_Processors: 
       m_Groups: 
