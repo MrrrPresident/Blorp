@@ -6,9 +6,16 @@ public class BlorpSbireController : MonoBehaviour
 {
     public InputAction petitSlashAction;
     public InputAction grosSlashAction;
+    public InputAction Attract;
     public ParticleSystem effetLiquefaction;
     public AudioClip sonLiquefaction;
     public Slider barreDeVie;
+
+    public Transform sorciere;
+    private Vector3 positionDepart;
+    private int compteurEchanges;
+    private int nombreEchanges;
+    private bool attractLance = false;
     public int vieMax = 28;
     public int petitSlashMin = 4;
     public int petitSlashMax = 5;
@@ -26,6 +33,7 @@ public class BlorpSbireController : MonoBehaviour
         blorpAudio = GetComponent<AudioSource>();
         petitSlashAction.Enable();
         grosSlashAction.Enable();
+        Attract.Enable();
         vie = new PointsDeVie(vieMax);
 
         if (barreDeVie != null)
@@ -48,6 +56,11 @@ public class BlorpSbireController : MonoBehaviour
         if (grosSlashAction.triggered)
         {
             RecevoirAttaque(Random.Range(grosSlashMin, grosSlashMax + 1));
+        }
+
+        if (Attract.triggered)
+        {
+            LancerAttract();
         }
     }
 
@@ -101,5 +114,36 @@ public class BlorpSbireController : MonoBehaviour
         blorpAnim.SetTrigger("Demasquer");
         effetLiquefaction.Play();
         blorpAudio.PlayOneShot(sonLiquefaction, 1.0f);
+        if (attractLance)
+        {
+            sorciere.position = positionDepart;
+            sorciere.GetComponent<SpriteRenderer>().flipX = false;
+        }
+    }
+
+    public void LancerAttract()
+    {
+        attractLance = true;
+        positionDepart = sorciere.position;
+        sorciere.position = transform.position + new Vector3(0, 1.5f, 0);
+        sorciere.GetComponent<SpriteRenderer>().flipX = true;
+
+        Transformer();
+        compteurEchanges = 0;
+        nombreEchanges = Random.Range(8, 10);
+        InvokeRepeating(nameof(Echanger), 1f, 0.1f);
+    }
+
+    private void Echanger()
+    {
+        Vector3 temp = transform.position;
+        transform.position = sorciere.position;
+        sorciere.position = temp;
+
+        compteurEchanges = compteurEchanges + 1;
+        if (compteurEchanges == nombreEchanges)
+        {
+            CancelInvoke(nameof(Echanger));
+        }
     }
 }
