@@ -11,6 +11,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Abderrahmane/Atelier.unity
     guid: b0b6917eb541e7441b673fd12d4890fe
+  - enabled: 1
+    path: Assets/Scenes/Surface.unity
+    guid: 7d25328aae52b144a8d43731f3ae5d09
+  - enabled: 1
+    path: Assets/Scenes/Donjons1-Ilyes.unity
+    guid: 048df0dbea32bbf48b6cc7d1b02f8562
+  - enabled: 1
+    path: Assets/Scenes/Donjons2-Abderrahmane.unity
+    guid: 1c77b167de383ba4da5ad8c3fd2790ee
+  - enabled: 1
+    path: Assets/Scenes/Donjons3-Ozan.unity
+    guid: 9c426e7bef9ac7e49b86055d8251f37d
+  - enabled: 1
+    path: Assets/Scenes/BossArena.unity
+    guid: f52da03ce951bfb488a0163d72971ccd
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
