@@ -54,7 +54,7 @@ MonoBehaviour:
   - name: Portal
     prefab: {fileID: 5882461372508975139, guid: 320973ef6fe47c14088ddb06058932dc, type: 3}
     min: 1
-    max: 1
+    max: 3
   - name: BlorpSbire
     prefab: {fileID: 4796849611739319463, guid: 97b7ea08ebc17b94b828c4dcc6fea1df, type: 3}
     min: 25

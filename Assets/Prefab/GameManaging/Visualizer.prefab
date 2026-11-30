@@ -68,10 +68,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cb33d31756a859644b38d04c0269745e, type: 2}
   - {fileID: 11400000, guid: 4a337a3e89b90364299fb72b9b363ca5, type: 2}
   - {fileID: 11400000, guid: 7756ce0ab9408274c8d3d888e347dbbb, type: 2}
-  decorDensity: 0.2
+  decorDensity: 0.15
   obstacleTiles:
   - {fileID: 11400000, guid: 1f5b273627f795342a05176a2c43ac8a, type: 2}
   - {fileID: 11400000, guid: 370f31694da8f6f4cad2ba9505aaa37a, type: 2}
   - {fileID: 11400000, guid: f8a2832e84fb5924888b3f0f6c78b83c, type: 2}
   - {fileID: 11400000, guid: 54bf0d2b3ac4fb740b114e57161c12c0, type: 2}
-  obstacleDensity: 0.1
+  obstacleDensity: 0.07
