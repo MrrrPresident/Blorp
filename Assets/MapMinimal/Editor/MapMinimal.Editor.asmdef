@@ -1,0 +1,9 @@
+{
+    "name": "MapMinimal.Editor",
+    "references": [
+        "MapMinimal"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

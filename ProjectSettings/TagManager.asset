@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Enemy
   - Ally NPC
+  - Interactive
   layers:
   - Default
   - TransparentFX
